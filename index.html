@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Зріз знань · НМТ з математики</title>
+<style>
+:root{--g:#2D6A55;--gd:#1f4a3b;--gl:#e6f1ec;--p:#F4B9C7;--pd:#c9667f;--pl:#fdf1f4;--t:#1d2a25;--m:#5f6f68;--line:#d5e0db;--bg:#f4f7f5}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--t);background:var(--bg);line-height:1.5}
+.cond,.opt .ot,.itm .ot{font-family:Lora,"DejaVu Serif",Georgia,serif}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+header{background:var(--gd);color:#fff;padding:0 20px;display:flex;align-items:center;gap:24px;height:54px}
+header .brand{font-weight:700;letter-spacing:.2px}
+header .who{margin-left:auto;font-size:14px;opacity:.9}
+#timer{background:rgba(255,255,255,.14);padding:4px 12px;border-radius:999px;font-variant-numeric:tabular-nums;font-weight:600}
+#timer.low{background:var(--pd)}
+.tabs{background:#fff;border-bottom:1px solid var(--line);padding:0 20px;display:flex;gap:4px}
+.tab{padding:14px 20px;border:0;background:none;font:inherit;font-weight:600;color:var(--m);cursor:pointer;border-bottom:3px solid transparent}
+.tab.on{color:var(--g);border-bottom-color:var(--g)}
+.wrap{max-width:1180px;margin:22px auto;padding:0 20px;display:grid;grid-template-columns:1fr 290px;gap:22px;align-items:start}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px 30px}
+.qhead{display:flex;align-items:baseline;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.qnum{font-size:15px;font-weight:700;color:var(--g);background:var(--gl);padding:3px 12px;border-radius:999px}
+.qhint{color:var(--m);font-size:14px}
+.cond{font-size:21px;line-height:1.65;margin:6px 0 20px}
+.opt,.itm{display:flex;gap:14px;padding:6px 0;font-size:19px}
+.opt b,.itm b{width:26px;color:var(--g);font-family:system-ui,sans-serif;flex:none}
+.ot{line-height:1.6}
+.sub{margin:16px 0 4px;font-size:13px;color:var(--m);text-transform:uppercase;letter-spacing:.6px}
+.answerbox{margin-top:22px;padding-top:18px;border-top:1px dashed var(--line)}
+.answerbox .lbl{font-size:13px;color:var(--m);text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px}
+.cells{display:flex;gap:10px;align-items:center}
+.cell{width:62px;height:62px;border:2px solid var(--g);border-radius:8px;background:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;font:inherit;padding:0;position:relative}
+.cell span{font-size:13px;font-weight:700;color:var(--g);position:absolute;top:3px;left:0;right:0}
+.cell i{font-style:normal;font-size:34px;line-height:1;color:var(--gd);font-weight:700;margin-top:10px;visibility:hidden}
+.cell.on{background:var(--gl)}
+.cell.on i{visibility:visible}
+.cell:hover{border-color:var(--pd)}
+.mrow{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.mrow .rn{width:34px;height:34px;border-radius:50%;background:var(--gl);color:var(--gd);font-weight:700;display:flex;align-items:center;justify-content:center}
+.mhead{display:flex;gap:10px;margin-left:44px;margin-bottom:6px}
+.mhead span{width:62px;text-align:center;font-weight:700;color:var(--g)}
+.mrow .cell span{display:none}
+.mrow .cell i{margin-top:0}
+.short{font-size:24px;padding:12px 16px;width:260px;border:2px solid var(--g);border-radius:8px;font-family:Lora,Georgia,serif}
+.short:focus,.cell:focus-visible,.sq:focus-visible,.btn:focus-visible{outline:3px solid var(--p)}
+.btns{display:flex;gap:12px;margin-top:26px;align-items:center;flex-wrap:wrap}
+.btn{font:inherit;font-weight:600;padding:12px 26px;border-radius:10px;border:2px solid var(--g);cursor:pointer}
+.btn.pri{background:var(--g);color:#fff}
+.btn.pri:hover{background:var(--gd)}
+.btn.sec{background:#fff;color:var(--g)}
+.btn.sec:hover{background:var(--gl)}
+.btn.fin{background:var(--pd);border-color:var(--pd);color:#fff}
+.spacer{flex:1}
+aside .card{padding:18px}
+aside h3{margin:0 0 4px;font-size:15px}
+aside .cnt{font-size:13px;color:var(--m);margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
+.sq{aspect-ratio:1;border:2px solid var(--line);border-radius:7px;background:#fff;font:inherit;font-weight:600;font-size:14px;cursor:pointer;color:var(--m)}
+.sq.done{background:var(--g);border-color:var(--g);color:#fff}
+.sq.cur{box-shadow:0 0 0 3px var(--p);border-color:var(--pd)}
+.legend{display:flex;gap:14px;margin-top:12px;font-size:12px;color:var(--m)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;border:2px solid var(--line);vertical-align:-2px;margin-right:4px}
+.legend i.d{background:var(--g);border-color:var(--g)}
+.ref{font-family:Lora,"DejaVu Serif",Georgia,serif}
+.ref h2{margin:4px 0 14px;color:var(--gd)}
+.ref h4{margin:20px 0 6px;color:var(--g);font-size:16px;border-bottom:2px solid var(--p);padding-bottom:3px;display:inline-block;font-family:system-ui,sans-serif}
+.ref ul{margin:0;padding-left:20px}
+.ref li{margin:5px 0;font-size:17px}
+.ref table{border-collapse:collapse;margin:8px 0;font-size:16px}
+.ref td,.ref th{border:1px solid var(--line);padding:6px 12px;text-align:center}
+.ref th{background:var(--gl)}
+.fr{display:inline-block;vertical-align:middle;text-align:center;margin:0 3px}
+.fr>span{display:block;padding:0 4px;line-height:1.25}
+.fr>span:first-child{border-bottom:1.5px solid currentColor}
+.rt{display:inline-flex;align-items:flex-start}
+.rt .ri{font-size:.62em;margin-right:-2px;margin-top:-2px}
+.rt .rb{border-top:1.5px solid currentColor;padding:0 2px;margin-top:2px;margin-left:-1px}
+.int{display:inline-flex;align-items:center;margin-right:3px}
+.int .lm{display:inline-flex;flex-direction:column;font-size:.62em;line-height:1.1;margin-left:-3px;text-align:left}
+.int .big{font-size:1.9em;font-weight:300;line-height:1}
+.vec{position:relative;display:inline-block}
+.vec::before{content:"→";position:absolute;top:-.62em;left:0;right:0;text-align:center;font-size:.7em;line-height:1}
+.overlay{position:fixed;inset:0;background:rgba(20,40,32,.55);display:flex;align-items:center;justify-content:center;z-index:50;padding:20px}
+.modal{background:#fff;border-radius:16px;padding:30px 34px;max-width:480px;width:100%}
+.modal h2{margin:0 0 10px;color:var(--gd)}
+.modal .btns{margin-top:20px}
+.start{max-width:600px;margin:50px auto;padding:0 20px}
+.start h1{color:var(--gd);margin:0 0 6px}
+.start label{display:block;margin:16px 0 4px;font-weight:600;font-size:14px}
+.start input{width:100%;font:inherit;padding:11px 14px;border:2px solid var(--line);border-radius:8px}
+.start input:focus{outline:none;border-color:var(--g)}
+.start ul{color:var(--m);padding-left:20px}
+.score{font-size:80px;font-weight:800;color:var(--g);line-height:1.1}
+.res{max-width:620px;margin:60px auto;padding:0 20px;text-align:center}
+.status{margin:18px 0;font-size:15px;padding:10px 14px;border-radius:10px;background:var(--gl)}
+.status.warn{background:var(--pl);color:#7a2c40}
+.sendtxt{font-size:12px;width:100%;height:90px;margin-top:8px;font-family:monospace}
+.hide{display:none!important}
+@media(max-width:860px){.wrap{grid-template-columns:1fr}aside{order:-1}.grid{grid-template-columns:repeat(11,1fr)}.card{padding:20px}.cell{width:52px;height:52px}.mhead span{width:52px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* ===== НАЛАШТУВАННЯ ===== */
+const CONFIG = {
+  TITLE: "Зріз знань · НМТ з математики",
+  TIME_LIMIT_MIN: 60,            // як на НМТ: 60 хвилин. 0 = без обмеження часу
+  FORM_ACTION: "https://docs.google.com/forms/d/e/1FAIpQLSfaHmriNL9U024bwzoZN8_7Iy1Ao81F6b-1HHcgyehcz6WPKQ/formResponse",
+  ENTRY: { name: "entry.688007316", klass: "entry.157859900", score: "entry.1686346300", answers: "entry.234133898", minutes: "entry.1692432825" }
+};
+/* ===== Ключ (закодований) ===== */
+const KEY = JSON.parse(decodeURIComponent(escape(atob("WyLQkiIsICLQlCIsICLQkCIsICLQkSIsICLQkyIsICLQkiIsICLQkSIsICLQkyIsICLQkCIsICLQlCIsICLQkSIsICLQkiIsICLQkCIsICLQkyIsICLQlCIsIFsi0JEiLCAi0JIiLCAi0JAiXSwgWyLQkiIsICLQkCIsICLQkSJdLCBbItCRIiwgItCTIiwgItCQIl0sICIzIiwgIjMiLCAiNDg0MDAiLCAiOCJd"))));
+
+/* ===== Мініпарсер формул: візуальний вигляд (M) і озвучений текст для зчитувача (SP) ===== */
+const FN=['sin','cos','tg','ctg','ln','log','lg','arcsin','arccos','arctg'];
+const isL=c=>c&&/[A-Za-z]/.test(c);
+function esc(c){return c==='&'?'&amp;':c==='<'?'&lt;':c==='>'?'&gt;':c==='"'?'&quot;':c}
+function parse(s,speak){
+  let i=0;
+  const SPK={'−':' мінус ','-':' мінус ','+':' плюс ','=':' дорівнює ','≥':' більше або дорівнює ','≤':' менше або дорівнює ','≠':' не дорівнює ','<':' менше ','>':' більше ','∪':' об’єднання ','∞':' нескінченність ','·':' помножити на ',':':' поділити на ','(':' дужка відкривається ',')':' дужка закривається ','[':' квадратна дужка відкривається ',']':' квадратна дужка закривається ',';':' ; ','°':' градусів ','%':' відсотків ','π':' пі ','′':' штрих ','∠':'кут '};
+  function operand(){
+    if(s[i]==='('){i++;const r=seq(')');i++;return r}
+    if(s[i]==='{'){i++;const r=seq('}');i++;return r}
+    const mm=s.slice(i).match(/^[−\-+]?([0-9]+|[A-Za-zπА-Яа-яІіЇїЄє]+)/);i+=mm[0].length;return parse(mm[0],speak);
+  }
+  function seq(stop){
+    let o='';
+    while(i<s.length){
+      const c=s[i];
+      if(stop&&stop.includes(c))break;
+      if(c==='{'){
+        i++;const top=seq('|}');
+        if(s[i]==='|'){i++;const bot=seq('}');i++;o+=speak?` дріб, чисельник ${top}, знаменник ${bot}, кінець дробу, `:`<span class="fr"><span>${top}</span><span>${bot}</span></span>`}
+        else{i++;o+=top}
+      }else if(c==='√'){
+        i++;let idx='';
+        if(s[i]==='['){i++;idx=seq(']');i++}
+        const name=idx?`корінь степеня ${idx}`:'корінь квадратний';
+        if(s[i]==='{'){i++;const b=seq('}');i++;o+=speak?` ${name} з ${b}, кінець кореня, `:`<span class="rt">${idx?`<span class="ri">${idx}</span>`:''}<span>√</span><span class="rb">${b}</span></span>`}
+        else o+=speak?` ${name} з `:(idx?`<sup>${idx}</sup>`:'')+'√';
+      }else if(c==='∫'){
+        i++;
+        if(s[i]==='['){i++;const lo=seq('|');i++;const hi=seq(']');i++;o+=speak?` інтеграл від ${lo} до ${hi} від `:`<span class="int"><span class="big">∫</span><span class="lm"><span>${hi}</span><span>${lo}</span></span></span>`}
+        else o+=speak?' інтеграл ':'∫';
+      }else if(c==='⇀'){
+        i++;if(s[i]==='{'){i++;const b=seq('}');i++;o+=speak?` вектор ${b} `:`<span class="vec">${b}</span>`}
+      }else if(c==='^'||c==='_'){
+        i++;const inner=operand();
+        o+=speak?(c==='^'?` у степені ${inner}, `:` з індексом ${inner}, `):(c==='^'?`<sup>${inner}</sup>`:`<sub>${inner}</sub>`);
+      }else if(/[a-z]/.test(c)&&!isL(s[i-1])){
+        const run=s.slice(i).match(/^[A-Za-z]+/)[0];
+        if(speak)o+=' '+run+' ';
+        else if(/^[a-z]+$/.test(run)&&!FN.includes(run))o+=`<i>${run}</i>`;else o+=run;
+        i+=run.length;
+      }else{o+=speak?(SPK[c]||c):esc(c);i++}
+    }
+    return o;
+  }
+  return seq('');
+}
+/* повертає: видимий HTML (для зору) + прихований озвучений текст (для зчитувача / брайля) */
+function M(s){
+  const spoken=parse(s,true).replace(/\s+/g,' ').replace(/ ,/g,',').trim();
+  return `<span class="sr">${esc2(spoken)}</span><span aria-hidden="true">${parse(s,false)}</span>`;
+}
+function esc2(s){return String(s).replace(/[&<>"]/g,esc)}
+
+/* ===== Завдання: 22 як на НМТ (15 + 3 + 4), 32 бали ===== */
+const C=(t,q,o)=>({kind:'c',t,q,o,max:1});
+const MT=(t,q,items,o)=>({kind:'m',t,q,items,o,max:3});
+const S=(t,q,h)=>({kind:'s',t,q,h:h||'Запишіть відповідь числом',max:2});
+const TASKS=[
+C('відсотки','Після зниження ціни на 20 % куртка коштує 1360 грн. Скільки гривень коштувала куртка до зниження?',['1088 грн','1632 грн','1700 грн','1720 грн','2040 грн']),
+C('степені','Спростіть вираз (x^7·x^(−3))^2 : x^5, де x ≠ 0.',['x','x^5','x^8','x^13','x^3']),
+C('корені','Обчисліть √48 − √12 + √3.',['3√3','5√3','√39','3','7√3']),
+C('раціональні вирази','Спростіть вираз {x^2 − 9|x^2 − 6x + 9}, де x ≠ 3.',['{x − 3|x + 3}','{x + 3|x − 3}','x + 3','{x + 3|(x − 3)^2}','1']),
+C('квадратне рівняння','Знайдіть добуток коренів рівняння 2x^2 − 5x − 12 = 0.',['−12','2,5','6','−6','12']),
+C('раціональне рівняння','Розв’яжіть рівняння {5|x − 1} = {2|x + 2}.',['−1','1','−4','4','−2']),
+C('ірраціональне рівняння','Скільки коренів має рівняння √{2x + 3} = x?',['жодного','один','два','три','безліч']),
+C('системи рівнянь','Пара чисел (x_0; y_0) є розв’язком системи рівнянь 2x − y = 7 та x + 3y = 0. Знайдіть x_0 + y_0.',['−2','0','1','2','4']),
+C('лінійна нерівність','Розв’яжіть нерівність 3 − 2x ≥ 11.',['(−∞; −4]','[−4; +∞)','(−∞; 4]','[4; +∞)','(−∞; −7]']),
+C('квадратна нерівність','Скільки цілих розв’язків має нерівність x^2 − 3x − 10 < 0?',['4','5','7','8','6']),
+C('раціональна нерівність','Розв’яжіть нерівність {x − 1|x + 3} ≥ 0.',['(−∞; −3] ∪ [1; +∞)','(−∞; −3) ∪ [1; +∞)','(−3; 1]','[−3; 1]','(−∞; 1]']),
+C('область визначення','Знайдіть область визначення функції y = {√{5 − x}|x + 1}.',['(−∞; 5]','(−∞; −1) ∪ (−1; 5)','(−∞; −1) ∪ (−1; 5]','[−1; 5]','(−1; 5]']),
+C('лінійна функція','Графік лінійної функції проходить через точки A(−1; 4) і B(2; −2). Знайдіть значення цієї функції при x = 3.',['−4','−2','0','2','−6']),
+C('квадратична функція','Знайдіть найменше значення функції y = x^2 − 6x + 5.',['−9','−5','−3','−4','5']),
+C('арифметична прогресія','В арифметичній прогресії a_4 = 11, a_9 = 31. Знайдіть a_15.',['45','51','59','63','55']),
+MT('нерівності','Установіть відповідність між нерівністю (1–3) та її розв’язком (А–Д).',['x^2 − 4 ≥ 0','x^2 − 4 < 0','{x − 2|x + 2} ≤ 0'],['(−2; 2]','(−∞; −2] ∪ [2; +∞)','(−2; 2)','[−2; 2]','(−∞; 2]']),
+MT('квадратична функція','Установіть відповідність між функцією (1–3) та координатами вершини її графіка (А–Д).',['y = x^2 − 4x + 1','y = −x^2 + 6x','y = (x + 1)^2 + 2'],['(3; 9)','(−1; 2)','(2; −3)','(1; 2)','(−3; −4)']),
+MT('прогресії','Установіть відповідність між умовою (1–3) та відповіддю (А–Д).',['В арифметичній прогресії a_1 = 2, d = 3. Знайдіть a_10.','У геометричній прогресії b_1 = 2, q = 3. Знайдіть b_4.','Знайдіть суму п’яти перших членів арифметичної прогресії 4; 6; 8; …'],['40','29','162','54','32']),
+S('рух','Відстань між селами 21 км. Із них одночасно назустріч один одному вийшли двоє туристів. Швидкість одного з них на 1 км/год більша за швидкість другого, і зустрілися вони через 3 год. Знайдіть швидкість повільнішого туриста (у км/год).'),
+S('робота','Перший кран наповнює басейн за 12 год, а другий — за 6 год. Спочатку 3 год працював лише перший кран, а потім увімкнули й другий. Скільки годин після цього крани працювали разом, доки басейн не наповнився?'),
+S('відсотки (депозит)','Вкладник відкрив депозит на 40 000 грн під 10 % річних. Відсотки нараховують наприкінці кожного року й додають до суми вкладу. Скільки гривень буде на рахунку через 2 роки?','Запишіть відповідь числом (без пробілів)'),
+S('параметр','Знайдіть найбільше ціле значення a, при якому рівняння x^2 − 6x + a = 0 має два різні корені.')
+];
+const N=TASKS.length, LET=['А','Б','В','Г','Д'], MAXP=TASKS.reduce((n,t)=>n+t.max,0);
+
+/* ===== Довідкові матеріали ===== */
+const REF=`<div class="card ref"><h2>Довідкові матеріали</h2>
+<h4>Алгебра</h4><ul>
+<li>Квадратне рівняння ${M('ax^2 + bx + c = 0')}: ${M('D = b^2 − 4ac')}; ${M('x_{1,2} = {−b ± √{D}|2a}')}</li>
+<li>Теорема Вієта: ${M('x_1 + x_2 = −{b|a}')}, ${M('x_1·x_2 = {c|a}')}. Вершина параболи: ${M('x_0 = −{b|2a}')}</li>
+<li>${M('(a ± b)^2 = a^2 ± 2ab + b^2')}; ${M('a^2 − b^2 = (a − b)(a + b)')}</li>
+<li>Арифметична прогресія: ${M('a_n = a_1 + (n − 1)d')}; ${M('S_n = {a_1 + a_n|2}·n')}</li>
+<li>Геометрична прогресія: ${M('b_n = b_1·q^(n − 1)')}; ${M('S_n = {b_1(q^n − 1)|q − 1}')}; ${M('S = {b_1|1 − q}')}, ${M('|q| < 1')}</li>
+<li>Степені: ${M('a^m·a^n = a^(m + n)')}; ${M('(a^m)^n = a^(mn)')}; ${M('√[n]{a} = a^({1|n})')}</li>
+<li>Логарифми: ${M('a^(log_a b) = b')}; ${M('log_a(bc) = log_a b + log_a c')}; ${M('log_a {b|c} = log_a b − log_a c')}; ${M('log_a b^k = k·log_a b')}</li>
+</ul>
+<h4>Тригонометрія</h4><ul>
+<li>${M('sin^2 α + cos^2 α = 1')}; ${M('sin 2α = 2 sin α cos α')}; ${M('cos 2α = cos^2 α − sin^2 α')}</li>
+<li>${M('sin(α + 360°) = sin α')}; ${M('sin(180° + α) = −sin α')}</li>
+</ul>
+<table><tr><th>α</th><th>30°</th><th>45°</th><th>60°</th></tr>
+<tr><td>sin α</td><td>${M('{1|2}')}</td><td>${M('{√2|2}')}</td><td>${M('{√3|2}')}</td></tr>
+<tr><td>cos α</td><td>${M('{√3|2}')}</td><td>${M('{√2|2}')}</td><td>${M('{1|2}')}</td></tr>
+<tr><td>tg α</td><td>${M('{√3|3}')}</td><td>1</td><td>${M('√3')}</td></tr></table>
+<h4>Похідна та інтеграл</h4><ul>
+<li>${M('(x^n)′ = n·x^(n − 1)')}; ${M('(sin x)′ = cos x')}; ${M('(cos x)′ = −sin x')}; ${M('(ln x)′ = {1|x}')}</li>
+<li>${M('(u·v)′ = u′v + uv′')}; ${M('({u|v})′ = {u′v − uv′|v^2}')}</li>
+<li>${M('∫ x^n dx = {x^(n + 1)|n + 1} + C')}, ${M('n ≠ −1')}</li>
+<li>Формула Ньютона–Лейбніца: ${M('∫[a|b] f(x) dx = F(b) − F(a)')}</li>
+</ul>
+<h4>Комбінаторика й ймовірність</h4><ul>
+<li>${M('P_n = n!')}; ${M('A_n^k = {n!|(n − k)!}')}; ${M('C_n^k = {n!|k!(n − k)!}')}</li>
+<li>Ймовірність події: ${M('P(A) = {m|n}')}</li>
+</ul>
+<h4>Планіметрія</h4><ul>
+<li>Нерівність трикутника: кожна сторона менша за суму двох інших і більша за їхню різницю</li>
+<li>Теорема косинусів: ${M('c^2 = a^2 + b^2 − 2ab·cos γ')}; теорема синусів: ${M('{a|sin α} = {b|sin β} = 2R')}</li>
+<li>Площа трикутника: ${M('S = {1|2}ah')}; ${M('S = {1|2}ab·sin γ')}</li>
+<li>Коло: ${M('C = 2πR')}; круг: ${M('S = πR^2')}</li>
+<li>У чотирикутник можна вписати коло, якщо суми протилежних сторін рівні</li>
+</ul>
+<h4>Стереометрія</h4><ul>
+<li>Призма: ${M('V = S_осн·H')}; піраміда й конус: ${M('V = {1|3}S_осн·H')}</li>
+<li>Циліндр: ${M('V = πR^2 H')}</li>
+<li>Куля: ${M('V = {4|3}πR^3')}; сфера: ${M('S = 4πR^2')}</li>
+</ul></div>`;
+
+/* ===== Стан ===== */
+const SK='nmt_zriz_state_v2';
+let st={name:'',klass:'',ans:{},cur:0,start:0,done:false,result:null,sent:false};
+let tab='main', timerId=null;
+function save(){try{localStorage.setItem(SK,JSON.stringify(st))}catch(e){}}
+function load(){try{const r=localStorage.getItem(SK);if(r)st=Object.assign(st,JSON.parse(r))}catch(e){}}
+if(location.hash==='#reset'){try{localStorage.removeItem(SK)}catch(e){}history.replaceState(null,'',location.pathname)}
+load();
+
+/* ===== Перевірка й бали ===== */
+function norm(v){return String(v||'').trim().replace(/\s+/g,'').replace(/[−–—]/g,'-').replace(',','.')}
+function points(i){
+  const t=TASKS[i],a=st.ans[i],k=KEY[i];
+  if(t.kind==='c')return a===k?1:0;
+  if(t.kind==='m')return a?[0,1,2].reduce((n,r)=>n+(a[r]===k[r]?1:0),0):0;
+  if(a==null||a==='')return 0;
+  const x=parseFloat(norm(a)),y=parseFloat(norm(k));
+  return(!isNaN(x)&&Math.abs(x-y)<1e-9)?2:0;
+}
+function answered(i){
+  const t=TASKS[i],a=st.ans[i];
+  if(t.kind==='m')return !!a&&[0,1,2].every(r=>a[r]);
+  return a!=null&&String(a).trim()!=='';
+}
+const countAns=()=>TASKS.reduce((n,_,i)=>n+(answered(i)?1:0),0);
+
+/* ===== Відображення ===== */
+const app=document.getElementById('app');
+function fmt(sec){sec=Math.max(0,sec);return String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')}
+
+function renderStart(){
+  const nc=TASKS.filter(t=>t.kind==='c').length,nm=TASKS.filter(t=>t.kind==='m').length,ns=TASKS.filter(t=>t.kind==='s').length;
+  app.innerHTML=`<div class="start"><div class="card"><h1>${CONFIG.TITLE}</h1>
+  <p style="color:var(--m);margin:0 0 8px">Тренувальний формат НМТ: ${N} завдань, максимум ${MAXP} балів.</p>
+  <ul><li>${nc} завдань з вибором однієї правильної відповіді (по 1 балу), ${nm} на встановлення відповідності (до 3 балів), ${ns} з короткою відповіддю (по 2 бали).</li>
+  <li>Чернетки — на папері. Без ШІ та підказок з інтернету.</li>
+  <li>Є вкладка «Додаткові матеріали» з формулами.</li>
+  <li>${CONFIG.TIME_LIMIT_MIN?`Часу — ${CONFIG.TIME_LIMIT_MIN} хвилин.`:'Час не обмежений.'}</li>
+  <li>До будь-якого завдання можна повернутися через номери справа.</li></ul>
+  <label for="nm">Прізвище та ім’я</label><input id="nm" autocomplete="off">
+  <label for="kl">Клас або курс</label><input id="kl" autocomplete="off">
+  <div class="btns"><button class="btn pri" id="go">Почати тест</button></div>
+  <div id="err" role="alert" style="color:var(--pd);margin-top:10px;font-size:14px"></div></div></div>`;
+  document.getElementById('go').onclick=()=>{
+    const n=document.getElementById('nm').value.trim(),k=document.getElementById('kl').value.trim();
+    if(n.length<3){document.getElementById('err').textContent='Введіть прізвище та ім’я.';return}
+    st.name=n;st.klass=k;st.start=Date.now();st.cur=0;save();renderTest();
+  };
+}
+
+function renderTest(){
+  app.innerHTML=`<header><div class="brand">${CONFIG.TITLE}</div><div class="who">${esc2(st.name)}</div><div id="timer"></div></header>
+  <div class="tabs" role="tablist"><button class="tab" role="tab" data-t="main">Основна</button><button class="tab" role="tab" data-t="ref">Додаткові матеріали</button></div>
+  <div class="wrap"><main id="main"></main><aside><div class="card"><h3>Завдання</h3><div class="cnt" id="cnt"></div><div class="grid" id="grid"></div>
+  <div class="legend"><span><i class="d"></i>є відповідь</span><span><i></i>немає</span></div></div></aside></div><div id="modal"></div>`;
+  app.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{tab=b.dataset.t;draw()});
+  startTimer();draw();
+}
+
+function cellBtn(label,on,aria){return `<button class="cell${on?' on':''}" aria-pressed="${on?'true':'false'}" aria-label="${aria}"><span>${label}</span><i>✕</i></button>`}
+
+function draw(){
+  app.querySelectorAll('.tab').forEach(b=>{b.classList.toggle('on',b.dataset.t===tab);b.setAttribute('aria-selected',b.dataset.t===tab)});
+  const g=document.getElementById('grid');g.innerHTML='';
+  TASKS.forEach((_,i)=>{const b=document.createElement('button');b.className='sq'+(answered(i)?' done':'')+(i===st.cur?' cur':'');b.textContent=i+1;
+    b.setAttribute('aria-label',`Завдання ${i+1}, ${answered(i)?'є відповідь':'немає відповіді'}`);b.onclick=()=>go(i);g.appendChild(b)});
+  document.getElementById('cnt').textContent=`Відповідено: ${countAns()} з ${N}`;
+  const main=document.getElementById('main');
+  if(tab==='ref'){main.innerHTML=REF;return}
+  const t=TASKS[st.cur],i=st.cur,last=i===N-1,cur=st.ans[i];
+  let body='',ans='',hint='';
+  if(t.kind==='c'){
+    hint='Одна правильна відповідь · 1 бал';
+    body=`<div class="cond">${M(t.q)}</div>`+t.o.map((o,k)=>`<div class="opt"><b>${LET[k]}</b><div class="ot">${M(o)}</div></div>`).join('');
+    ans=`<div class="answerbox"><div class="lbl">Позначте відповідь</div><div class="cells">${LET.map(L=>cellBtn(L,cur===L,'Відповідь '+L)).join('')}</div></div>`;
+  }else if(t.kind==='m'){
+    hint='Встановіть відповідність · до 3 балів';
+    body=`<div class="cond">${t.q}</div><div class="sub">Початок (1–3)</div>`+t.items.map((x,k)=>`<div class="itm"><b>${k+1}</b><div class="ot">${M(x)}</div></div>`).join('')+
+      `<div class="sub">Варіанти (А–Д)</div>`+t.o.map((o,k)=>`<div class="opt"><b>${LET[k]}</b><div class="ot">${M(o)}</div></div>`).join('');
+    ans=`<div class="answerbox"><div class="lbl">Для кожного рядка позначте одну літеру</div><div class="mhead" aria-hidden="true">${LET.map(L=>`<span>${L}</span>`).join('')}</div>`+
+      [0,1,2].map(r=>`<div class="mrow" data-r="${r}"><div class="rn" aria-hidden="true">${r+1}</div>${LET.map(L=>cellBtn(L,cur&&cur[r]===L,`Рядок ${r+1}, відповідь ${L}`)).join('')}</div>`).join('')+`</div>`;
+  }else{
+    hint='Коротка відповідь · 2 бали';
+    body=`<div class="cond">${M(t.q)}</div>`;
+    ans=`<div class="answerbox"><div class="lbl">${t.h}</div><input class="short" id="sh" inputmode="decimal" autocomplete="off" aria-label="Ваша відповідь" value="${esc2(cur||'')}"></div>`;
+  }
+  main.innerHTML=`<div class="card"><div class="qhead"><span class="qnum">Завдання ${i+1} з ${N}</span><span class="qhint">${hint}</span></div>${body}${ans}
+  <div class="btns"><button class="btn pri" id="bAns">Відповісти</button><button class="btn sec" id="bSkip">${last?'Залишити без відповіді':'Пропустити'}</button><span class="spacer"></span>${last?'<button class="btn fin" id="bFin">Завершити тест</button>':''}</div></div>`;
+  if(t.kind==='c'){
+    main.querySelectorAll('.cell').forEach((c,k)=>c.onclick=()=>{const L=LET[k];if(st.ans[i]===L)delete st.ans[i];else st.ans[i]=L;save();draw()});
+  }else if(t.kind==='m'){
+    main.querySelectorAll('.mrow').forEach(row=>{const r=+row.dataset.r;row.querySelectorAll('.cell').forEach((c,k)=>c.onclick=()=>{
+      const a=st.ans[i]||{};if(a[r]===LET[k])delete a[r];else a[r]=LET[k];
+      if(Object.keys(a).length)st.ans[i]=a;else delete st.ans[i];save();draw()})});
+  }else{
+    const sh=document.getElementById('sh');
+    sh.oninput=()=>{const v=sh.value.trim();if(v)st.ans[i]=v;else delete st.ans[i];save();refreshGrid()};
+    sh.onkeydown=e=>{if(e.key==='Enter')next()};
+  }
+  document.getElementById('bAns').onclick=next;
+  document.getElementById('bSkip').onclick=next;
+  const f=document.getElementById('bFin');if(f)f.onclick=askFinish;
+}
+function refreshGrid(){
+  const g=document.getElementById('grid').children;
+  TASKS.forEach((_,i)=>{g[i].classList.toggle('done',answered(i));g[i].setAttribute('aria-label',`Завдання ${i+1}, ${answered(i)?'є відповідь':'немає відповіді'}`)});
+  document.getElementById('cnt').textContent=`Відповідено: ${countAns()} з ${N}`;
+}
+function go(i){st.cur=i;tab='main';save();draw();window.scrollTo(0,0)}
+function next(){if(st.cur<N-1)go(st.cur+1);else askFinish()}
+function askFinish(){
+  const left=N-countAns(),m=document.getElementById('modal'),all=left===0;
+  m.innerHTML=`<div class="overlay" role="dialog" aria-modal="true"><div class="modal"><h2>${all?'Завершити тест?':'Не всі завдання відповідені'}</h2>
+  <p>${all?'Ви відповіли на всі завдання. Після завершення змінити відповіді буде неможливо.':`Без повної відповіді лишилося завдань: ${left}. Чи точно ви відповіли на всі завдання, на які могли? Після завершення змінити відповіді буде неможливо.`}</p>
+  <div class="btns"><button class="btn pri" id="mYes">Так</button><button class="btn sec" id="mBack">Повернутися</button></div></div></div>`;
+  document.getElementById('mYes').onclick=finish;
+  document.getElementById('mBack').onclick=()=>{m.innerHTML=''};
+  document.getElementById('mBack').focus();
+}
+
+/* ===== Таймер ===== */
+function startTimer(){
+  clearInterval(timerId);
+  const t=document.getElementById('timer');
+  const tick=()=>{
+    const e=Math.floor((Date.now()-st.start)/1000);
+    if(CONFIG.TIME_LIMIT_MIN){
+      const left=CONFIG.TIME_LIMIT_MIN*60-e;
+      t.textContent='Залишилось '+fmt(left);t.classList.toggle('low',left<300);
+      if(left<=0){clearInterval(timerId);finish()}
+    }else t.textContent='Час '+fmt(e);
+  };
+  tick();timerId=setInterval(tick,1000);
+}
+
+/* ===== Завершення й надсилання ===== */
+function ansText(i){const a=st.ans[i];if(!answered(i)&&!(a&&TASKS[i].kind==='m'))return '—';return TASKS[i].kind==='m'?[0,1,2].map(r=>(r+1)+(a[r]||'?')).join(''):String(a)}
+function finish(){
+  clearInterval(timerId);
+  let score=0;const parts=[];
+  TASKS.forEach((t,i)=>{const p=points(i);score+=p;parts.push(`${i+1} [${t.t}]=${ansText(i)} ${p}/${t.max}`)});
+  const minutes=Math.min(Math.round((Date.now()-st.start)/60000),999);
+  st.done=true;st.result={score,minutes,answers:parts.join('; ')};st.sent=false;save();
+  renderResult();send();
+}
+function payload(){
+  const E=CONFIG.ENTRY,r=st.result,p=new URLSearchParams();
+  if(E.name)p.append(E.name,st.name);if(E.klass)p.append(E.klass,st.klass||'—');
+  if(E.score)p.append(E.score,String(r.score));if(E.answers)p.append(E.answers,r.answers);
+  if(E.minutes)p.append(E.minutes,String(r.minutes));
+  return p;
+}
+async function send(){
+  if(!CONFIG.FORM_ACTION){setStatus('warn','Режим перегляду: результат нікуди не надсилається.');return}
+  setStatus('','Надсилаємо результат…');
+  try{
+    await fetch(CONFIG.FORM_ACTION,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:payload().toString()});
+    st.sent=true;save();setStatus('','Результат надіслано вчительці ✓');
+    const b=document.getElementById('retry');if(b)b.classList.add('hide');
+  }catch(e){
+    setStatus('warn','Не вдалося надіслати (немає інтернету?). Натисніть «Надіслати ще раз».');
+    const b=document.getElementById('retry');if(b)b.classList.remove('hide');
+  }
+}
+function setStatus(cls,txt){const s=document.getElementById('status');if(s){s.className='status '+cls;s.textContent=txt}}
+function renderResult(){
+  const r=st.result;
+  const code=`${st.name} | ${st.klass} | ${r.score}/${MAXP} | ${r.minutes} хв | ${r.answers}`;
+  app.innerHTML=`<div class="res"><div class="card"><h2 style="margin:0;color:var(--gd)">Тест завершено</h2><div style="color:var(--m)">${esc2(st.name)}</div>
+  <div class="score">${r.score}<span style="font-size:36px;color:var(--m)"> з ${MAXP}</span></div><div style="color:var(--m)">балів</div>
+  <div class="status" id="status" role="status"></div>
+  <div class="btns" style="justify-content:center"><button class="btn sec ${st.sent||!CONFIG.FORM_ACTION?'hide':''}" id="retry">Надіслати ще раз</button></div>
+  <details style="margin-top:14px;text-align:left"><summary style="cursor:pointer;color:var(--m);font-size:13px">Резервний код результату</summary><textarea class="sendtxt" readonly>${esc2(code)}</textarea></details></div></div>`;
+  const rb=document.getElementById('retry');if(rb)rb.onclick=send;
+  if(st.sent)setStatus('','Результат надіслано вчительці ✓');
+}
+
+/* ===== Старт ===== */
+window.addEventListener('beforeunload',e=>{if(st.start&&!st.done){e.preventDefault();e.returnValue=''}});
+if(st.done&&st.result)renderResult();
+else if(st.start&&st.name)renderTest();
+else renderStart();
+</script>
+</body>
+</html>
