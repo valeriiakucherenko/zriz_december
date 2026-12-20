@@ -24,6 +24,7 @@ header .who{margin-left:auto;font-size:14px;opacity:.9}
 .qnum{font-size:15px;font-weight:700;color:var(--g);background:var(--gl);padding:3px 12px;border-radius:999px}
 .qhint{color:var(--m);font-size:14px}
 .cond{font-size:21px;line-height:1.65;margin:6px 0 20px}
+.fig{margin:14px 0 6px;overflow-x:auto}
 .opt,.itm{display:flex;gap:14px;padding:6px 0;font-size:19px}
 .opt b,.itm b{width:26px;color:var(--g);font-family:system-ui,sans-serif;flex:none}
 .ot{line-height:1.6}
@@ -112,7 +113,7 @@ const CONFIG = {
   ENTRY: { name: "entry.688007316", klass: "entry.157859900", score: "entry.1686346300", answers: "entry.234133898", minutes: "entry.1692432825" }
 };
 /* ===== Ключ (закодований) ===== */
-const KEY = JSON.parse(decodeURIComponent(escape(atob("WyLQkiIsICLQlCIsICLQkCIsICLQkSIsICLQkyIsICLQkiIsICLQkSIsICLQkyIsICLQkCIsICLQlCIsICLQkSIsICLQkiIsICLQkCIsICLQkyIsICLQlCIsIFsi0JEiLCAi0JIiLCAi0JAiXSwgWyLQkiIsICLQkCIsICLQkSJdLCBbItCRIiwgItCTIiwgItCQIl0sICIzIiwgIjMiLCAiNDg0MDAiLCAiOCJd"))));
+const KEY = JSON.parse(decodeURIComponent(escape(atob("WyLQkiIsICLQlCIsICLQkCIsICLQkSIsICLQkyIsICLQkiIsICLQkSIsICLQkyIsICLQkiIsICLQlCIsICLQkSIsICLQkiIsICLQkyIsICLQkSIsICLQlCIsIFsi0JAiLCAi0JEiLCAi0JQiXSwgWyLQlCIsICLQkSIsICLQkCJdLCBbItCRIiwgItCQIiwgItCTIl0sICIzIiwgIjMiLCAiNDg0MDAiLCAiOCJd"))));
 
 /* ===== Мініпарсер формул: візуальний вигляд (M) і озвучений текст для зчитувача (SP) ===== */
 const FN=['sin','cos','tg','ctg','ln','log','lg','arcsin','arccos','arctg'];
@@ -168,8 +169,28 @@ function M(s){
 }
 function esc2(s){return String(s).replace(/[&<>"]/g,esc)}
 
+/* ===== Малюнки (графіки) ===== */
+function plot(o){
+  const u=o.u||32,pad=26,x0=o.x0,x1=o.x1,y0=o.y0,y1=o.y1,W=(x1-x0)*u+pad*2,H=(y1-y0)*u+pad*2;
+  const sx=x=>pad+(x-x0)*u, sy=y=>pad+(y1-y)*u, f=n=>Math.round(n*100)/100;
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="font-family:Lora,'DejaVu Serif',serif;max-width:100%;height:auto">`;
+  for(let x=x0;x<=x1;x++)s+=`<line x1="${sx(x)}" y1="${sy(y0)}" x2="${sx(x)}" y2="${sy(y1)}" stroke="#d3ddd8" stroke-width="1"/>`;
+  for(let y=y0;y<=y1;y++)s+=`<line x1="${sx(x0)}" y1="${sy(y)}" x2="${sx(x1)}" y2="${sy(y)}" stroke="#d3ddd8" stroke-width="1"/>`;
+  s+=`<line x1="${sx(x0)-8}" y1="${sy(0)}" x2="${sx(x1)+10}" y2="${sy(0)}" stroke="#1d2b26" stroke-width="1.6"/><polygon points="${sx(x1)+14},${sy(0)} ${sx(x1)+5},${sy(0)-4} ${sx(x1)+5},${sy(0)+4}" fill="#1d2b26"/>`;
+  s+=`<line x1="${sx(0)}" y1="${sy(y0)+8}" x2="${sx(0)}" y2="${sy(y1)-10}" stroke="#1d2b26" stroke-width="1.6"/><polygon points="${sx(0)},${sy(y1)-14} ${sx(0)-4},${sy(y1)-5} ${sx(0)+4},${sy(y1)-5}" fill="#1d2b26"/>`;
+  for(let x=x0;x<=x1;x++)if(x)s+=`<line x1="${sx(x)}" y1="${sy(0)-3}" x2="${sx(x)}" y2="${sy(0)+3}" stroke="#1d2b26"/><text x="${sx(x)}" y="${sy(0)+17}" font-size="12" text-anchor="middle" fill="#3b4a44">${String(x).replace('-','−')}</text>`;
+  for(let y=y0;y<=y1;y++)if(y)s+=`<line x1="${sx(0)-3}" y1="${sy(y)}" x2="${sx(0)+3}" y2="${sy(y)}" stroke="#1d2b26"/><text x="${sx(0)-8}" y="${sy(y)+4}" font-size="12" text-anchor="end" fill="#3b4a44">${String(y).replace('-','−')}</text>`;
+  s+=`<text x="${sx(0)-9}" y="${sy(0)+17}" font-size="12" text-anchor="end" fill="#3b4a44">0</text>`;
+  s+=`<text x="${sx(x1)+8}" y="${sy(0)+20}" font-size="15" font-style="italic" fill="#1d2b26">x</text><text x="${sx(0)+10}" y="${sy(y1)-6}" font-size="15" font-style="italic" fill="#1d2b26">y</text>`;
+  (o.paths||[]).forEach(pts=>{s+=`<polyline points="${pts.map(p=>f(sx(p[0]))+','+f(sy(p[1]))).join(' ')}" fill="none" stroke="#c9667f" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>`});
+  (o.dots||[]).forEach(p=>{s+=`<circle cx="${sx(p[0])}" cy="${sy(p[1])}" r="4.6" fill="#c9667f" stroke="#fff" stroke-width="1.5"/>`});
+  return s+'</svg>';
+}
+const curve=(fn,a,b,n)=>{const r=[];for(let i=0;i<=n;i++){const x=a+(b-a)*i/n;r.push([x,fn(x)])}return r};
+const FIG=(svg,alt)=>({svg,alt});
+
 /* ===== Завдання: 22 як на НМТ (15 + 3 + 4), 32 бали ===== */
-const C=(t,q,o)=>({kind:'c',t,q,o,max:1});
+const C=(t,q,o,fig)=>({kind:'c',t,q,o,fig,max:1});
 const MT=(t,q,items,o)=>({kind:'m',t,q,items,o,max:3});
 const S=(t,q,h)=>({kind:'s',t,q,h:h||'Запишіть відповідь числом',max:2});
 const TASKS=[
@@ -181,16 +202,16 @@ C('квадратне рівняння','Знайдіть добуток кор�
 C('раціональне рівняння','Розв’яжіть рівняння {5|x − 1} = {2|x + 2}.',['−1','1','−4','4','−2']),
 C('ірраціональне рівняння','Скільки коренів має рівняння √{2x + 3} = x?',['жодного','один','два','три','безліч']),
 C('системи рівнянь','Пара чисел (x_0; y_0) є розв’язком системи рівнянь 2x − y = 7 та x + 3y = 0. Знайдіть x_0 + y_0.',['−2','0','1','2','4']),
-C('лінійна нерівність','Розв’яжіть нерівність 3 − 2x ≥ 11.',['(−∞; −4]','[−4; +∞)','(−∞; 4]','[4; +∞)','(−∞; −7]']),
+C('графік функції (область значень)','На рисунку зображено графік функції y = f(x), визначеної на проміжку [−4; 5]. Скільки цілих чисел належить області значень цієї функції?',['5','6','7','8','9'],FIG(plot({x0:-5,x1:6,y0:-3,y1:5,paths:[[[-4,1],[-2,4],[1,-2],[5,2]]],dots:[[-4,1],[-2,4],[1,-2],[5,2]]}),'Графік функції — ламана, що послідовно сполучає точки (−4; 1), (−2; 4), (1; −2) і (5; 2).')),
 C('квадратна нерівність','Скільки цілих розв’язків має нерівність x^2 − 3x − 10 < 0?',['4','5','7','8','6']),
 C('раціональна нерівність','Розв’яжіть нерівність {x − 1|x + 3} ≥ 0.',['(−∞; −3] ∪ [1; +∞)','(−∞; −3) ∪ [1; +∞)','(−3; 1]','[−3; 1]','(−∞; 1]']),
-C('область визначення','Знайдіть область визначення функції y = {√{5 − x}|x + 1}.',['(−∞; 5]','(−∞; −1) ∪ (−1; 5)','(−∞; −1) ∪ (−1; 5]','[−1; 5]','(−1; 5]']),
-C('лінійна функція','Графік лінійної функції проходить через точки A(−1; 4) і B(2; −2). Знайдіть значення цієї функції при x = 3.',['−4','−2','0','2','−6']),
-C('квадратична функція','Знайдіть найменше значення функції y = x^2 − 6x + 5.',['−9','−5','−3','−4','5']),
+C('область визначення','Знайдіть область визначення функції y = {√{x^2 − x − 6}|x − 3}.',['(−∞; −2] ∪ [3; +∞)','(−∞; −2) ∪ (3; +∞)','(−∞; −2] ∪ (3; +∞)','[−2; 3)','(−2; 3)']),
+C('графік лінійної функції','На рисунку зображено графік лінійної функції y = f(x). Знайдіть f(−6).',['−2','2','4','6','8'],FIG(plot({x0:-3,x1:5,y0:-2,y1:4,paths:[[[-3,4],[5,-4/3]]],dots:[[0,2],[3,0]]}),'Пряма, що проходить через точки (0; 2) і (3; 0).')),
+C('графік квадратичної функції','На рисунку зображено графік функції y = x^2 + bx + c. Знайдіть значення b + c.',['5','−5','−1','1','7'],FIG(plot({x0:-3,x1:5,y0:-5,y1:6,paths:[curve(x=>x*x-2*x-3,-2.1,4.1,60)],dots:[[1,-4],[0,-3]]}),'Парабола з вітками вгору. Вершина параболи — точка (1; −4), графік перетинає вісь y у точці (0; −3).')),
 C('арифметична прогресія','В арифметичній прогресії a_4 = 11, a_9 = 31. Знайдіть a_15.',['45','51','59','63','55']),
-MT('нерівності','Установіть відповідність між нерівністю (1–3) та її розв’язком (А–Д).',['x^2 − 4 ≥ 0','x^2 − 4 < 0','{x − 2|x + 2} ≤ 0'],['(−2; 2]','(−∞; −2] ∪ [2; +∞)','(−2; 2)','[−2; 2]','(−∞; 2]']),
-MT('квадратична функція','Установіть відповідність між функцією (1–3) та координатами вершини її графіка (А–Д).',['y = x^2 − 4x + 1','y = −x^2 + 6x','y = (x + 1)^2 + 2'],['(3; 9)','(−1; 2)','(2; −3)','(1; 2)','(−3; −4)']),
-MT('прогресії','Установіть відповідність між умовою (1–3) та відповіддю (А–Д).',['В арифметичній прогресії a_1 = 2, d = 3. Знайдіть a_10.','У геометричній прогресії b_1 = 2, q = 3. Знайдіть b_4.','Знайдіть суму п’яти перших членів арифметичної прогресії 4; 6; 8; …'],['40','29','162','54','32']),
+MT('нерівності','Установіть відповідність між нерівністю (1–3) та множиною її розв’язків (А–Д).',['x^2 − 6x + 9 > 0','x^2 − 6x + 9 ≤ 0','{x + 2|3 − x} ≥ 0'],['(−∞; 3) ∪ (3; +∞)','{3}','[−2; 3]','(−∞; +∞)','[−2; 3)']),
+MT('квадратична функція','Установіть відповідність між функцією (1–3) та координатами вершини її графіка (А–Д).',['y = (x − 3)(x + 1)','y = −x^2 + 2x + 8','y = 2x^2 − 8x + 5'],['(2; −3)','(1; 9)','(−1; −4)','(−2; 13)','(1; −4)']),
+MT('графіки функцій (спільні точки)','Установіть відповідність між парою функцій (1–3) та кількістю спільних точок їхніх графіків (А–Д).',['y = x^2 − 4 та y = 2x − 5','y = {4|x} та y = −x','y = x^2 та y = |x|'],['жодної','одна','дві','три','чотири']),
 S('рух','Відстань між селами 21 км. Із них одночасно назустріч один одному вийшли двоє туристів. Швидкість одного з них на 1 км/год більша за швидкість другого, і зустрілися вони через 3 год. Знайдіть швидкість повільнішого туриста (у км/год).'),
 S('робота','Перший кран наповнює басейн за 12 год, а другий — за 6 год. Спочатку 3 год працював лише перший кран, а потім увімкнули й другий. Скільки годин після цього крани працювали разом, доки басейн не наповнився?'),
 S('відсотки (депозит)','Вкладник відкрив депозит на 40 000 грн під 10 % річних. Відсотки нараховують наприкінці кожного року й додають до суми вкладу. Скільки гривень буде на рахунку через 2 роки?','Запишіть відповідь числом (без пробілів)'),
@@ -313,7 +334,7 @@ function draw(){
   let body='',ans='',hint='';
   if(t.kind==='c'){
     hint='Одна правильна відповідь · 1 бал';
-    body=`<div class="cond">${M(t.q)}</div>`+t.o.map((o,k)=>`<div class="opt"><b>${LET[k]}</b><div class="ot">${M(o)}</div></div>`).join('');
+    body=`<div class="cond">${M(t.q)}${t.fig?`<div class="fig" role="img" aria-label="${esc2('Малюнок. '+t.fig.alt)}">${t.fig.svg}</div>`:''}</div>`+t.o.map((o,k)=>`<div class="opt"><b>${LET[k]}</b><div class="ot">${M(o)}</div></div>`).join('');
     ans=`<div class="answerbox"><div class="lbl">Позначте відповідь</div><div class="cells">${LET.map(L=>cellBtn(L,cur===L,'Відповідь '+L)).join('')}</div></div>`;
   }else if(t.kind==='m'){
     hint='Встановіть відповідність · до 3 балів';
